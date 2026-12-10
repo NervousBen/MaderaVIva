@@ -1,16 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<AnchorPane fx:id="tableSolicitudes" prefHeight="400.0" prefWidth="601.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.maderaviva.controlador.Controller">
+<AnchorPane prefHeight="400.0" prefWidth="601.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.maderaviva.controlador.Controller">
    <children>
       <VBox layoutX="250.0" layoutY="143.0" prefHeight="200.0" prefWidth="100.0" spacing="12.0">
          <padding>
@@ -23,7 +17,7 @@
             <Button mnemonicParsing="false" prefHeight="28.0" prefWidth="144.0" text="Nueva Solicitud" />
          </children>
       </HBox>
-      <TableView layoutX="11.0" layoutY="88.0" prefHeight="259.0" prefWidth="577.0">
+      <TableView fx:id="tableSolicitudes" layoutX="11.0" layoutY="88.0" prefHeight="259.0" prefWidth="577.0">
         <columns>
           <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
           <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
@@ -34,10 +28,10 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <HBox layoutX="362.0" layoutY="358.0" prefHeight="27.0" prefWidth="224.0" spacing="10.0">
+      <HBox layoutX="465.0" layoutY="358.0" prefHeight="28.0" prefWidth="121.0" spacing="10.0">
          <children>
-            <Button mnemonicParsing="false" text="Editar Solicitud" />
-            <Button mnemonicParsing="false" text="Eliminar Solicitud" />
+            <Button mnemonicParsing="false" text="Editar" />
+            <Button mnemonicParsing="false" text="Eliminar" />
          </children>
       </HBox>
    </children>
