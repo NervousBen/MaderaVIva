@@ -1,38 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="400.0" prefWidth="601.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.maderaviva.controlador.Controller">
-   <children>
-      <VBox layoutX="250.0" layoutY="143.0" prefHeight="200.0" prefWidth="100.0" spacing="12.0">
-         <padding>
-            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-         </padding></VBox>
-      <Label layoutX="202.0" layoutY="14.0" text="MaderaViva - Gestion de solicitudes" />
-      <HBox layoutX="11.0" layoutY="50.0" prefHeight="30.0" prefWidth="576.0" spacing="10.0">
-         <children>
-            <TextField fx:id="txtBuscar" prefHeight="29.0" prefWidth="494.0" promptText="Buscar por codigo o comprador..." />
-            <Button mnemonicParsing="false" prefHeight="28.0" prefWidth="144.0" text="Nueva Solicitud" />
-         </children>
-      </HBox>
-      <TableView fx:id="tableSolicitudes" layoutX="11.0" layoutY="88.0" prefHeight="259.0" prefWidth="577.0">
-        <columns>
-          <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
-          <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
-            <TableColumn fx:id="colComprador" prefWidth="75.0" text="Comprador" />
-            <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
-        </columns>
-         <columnResizePolicy>
-            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-         </columnResizePolicy>
-      </TableView>
-      <HBox layoutX="465.0" layoutY="358.0" prefHeight="28.0" prefWidth="121.0" spacing="10.0">
-         <children>
-            <Button mnemonicParsing="false" text="Editar" />
-            <Button mnemonicParsing="false" text="Eliminar" />
-         </children>
-      </HBox>
-   </children>
-</AnchorPane>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.maderaviva.controlador.Controller"
+            prefHeight="560.0" prefWidth="900.0">
+    <top>
+        <VBox spacing="16.0">
+            <padding>
+                <Insets top="22.0" right="24.0" bottom="18.0" left="24.0"/>
+            </padding>
+            <Label text="MaderaViva"/>
+            <HBox spacing="12.0" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código o nombre del comprador..."
+                           HBox.hgrow="ALWAYS"/>
+                <Button text="Nueva solicitud" onAction="#nuevaSolicitud"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tableSolicitudes">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="120.0"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110.0"/>
+                <TableColumn fx:id="colComprador" text="Comprador" prefWidth="220.0"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="150.0"/>
+                <TableColumn fx:id="colValor" text="Valor" prefWidth="140.0"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+        </TableView>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <padding>
+                <Insets top="14.0" right="24.0" bottom="20.0" left="24.0"/>
+            </padding>
+            <Button text="Editar" onAction="#editarSolicitud"/>
+            <Button text="Eliminar" onAction="#eliminarSolicitud"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,14 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
-
-</AnchorPane>
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.maderaviva.controlador.FormularioController"
+spacing="14.0" prefWidth="560.0">
+    <padding>
+        <Insets top="22.0" right="26.0" bottom="22.0" left="26.0"/>
+    </padding>
+    <Label text="Datos de la solicitud"/>
+    <HBox spacing="12.0">
+        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+            <Label text="Código (MAD-0001)"/>
+            <TextField fx:id="txtCodigo" promptText="MAD-0004"/>
+        </VBox>
+        <VBox spacing="5.0" prefWidth="160.0">
+            <Label text="Tipo"/>
+            <ComboBox fx:id="cmbTipo" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+    <VBox spacing="5.0">
+        <Label text="Descripción"/>
+        <TextField fx:id="txtDescripcion" promptText="Describe el trabajo solicitado"/>
+    </VBox>
+    <HBox spacing="12.0">
+        <VBox spacing="5.0" prefWidth="150.0">
+            <Label text="Cantidad (1 a 100)"/>
+            <TextField fx:id="txtCantidad" promptText="1"/>
+        </VBox>
+        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+            <Label text="Estado"/>
+            <ComboBox fx:id="cmbEstado" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+    <VBox fx:id="paneRepisa" spacing="5.0">
+        <Label text="Detalles de repisa"/>
+        <HBox spacing="12.0">
+            <VBox spacing="5.0" prefWidth="180.0">
+                <Label text="Largo en centímetros (1 a 500)"/>
+                <TextField fx:id="txtLargo" promptText="100"/>
+            </VBox>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                <Label text="Madera"/>
+                <ComboBox fx:id="cmbMadera" maxWidth="Infinity"/>
+            </VBox>
+        </HBox>
+    </VBox>
+    <VBox fx:id="paneCaja" spacing="5.0">
+        <Label text="Detalles de caja"/>
+        <HBox spacing="12.0">
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                <Label text="Tamaño"/>
+                <ComboBox fx:id="cmbTamano" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                <Label text="Acabado"/>
+                <ComboBox fx:id="cmbAcabado" maxWidth="Infinity"/>
+            </VBox>
+        </HBox>
+    </VBox>
+    <Label text="Comprador"/>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <ComboBox fx:id="cmbComprador" promptText="Selecciona comprador"
+                  maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        <CheckBox fx:id="chkNuevoComprador" text="Registrar nuevo"/>
+    </HBox>
+    <VBox fx:id="paneNuevoComprador" spacing="8.0">
+        <TextField fx:id="txtCodigoComprador" promptText="Código: ENT-0004"/>
+        <TextField fx:id="txtNombreComprador" promptText="Nombre del comprador"/>
+        <TextField fx:id="txtCorreoComprador" promptText="Correo electrónico"/>
+    </VBox>
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button text="Cancelar" onAction="#cancelar"/>
+        <Button text="Guardar" onAction="#guardar"/>
+    </HBox>
+</VBox>
