@@ -11,7 +11,7 @@ public abstract class OrdenFabricacion {
         setCodigo(codigo);
         setDescripcion(descripcion);
         setCantidad(cantidad);
-        this.estado = "pendiente";
+        setEstado("Pendiente");
         setComprador(comprador);
     }
 
@@ -53,7 +53,7 @@ public abstract class OrdenFabricacion {
     }
 
     public void setEstado(String estado) {
-        if (estado == null || !(estado.equals("Pendiente") || estado.equals("En Proceso") || estado.equals("Finalizado"))) {
+        if (estado == null || !(estado.equals("Pendiente") || estado.equals("En Proceso") || estado.equals("Finalizada"))) {
             throw new IllegalArgumentException("Estado de solicitud no valido");
         }
         this.estado = estado;
