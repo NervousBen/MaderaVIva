@@ -1,29 +1,34 @@
+
 package cl.duoc.maderaviva.modelo;
 
 public abstract class OrdenFabricacion {
-    private String codigo;
+
+    private final String codigo;
     private String descripcion;
     private int cantidad;
     private String estado;
     private Comprador comprador;
 
-    public OrdenFabricacion(String codigo, String descripcion, int cantidad, Comprador comprador) {
-        setCodigo(codigo);
+    public OrdenFabricacion(String codigo, String descripcion,
+                            int cantidad, Comprador comprador) {
+        this.codigo = validarCodigo(codigo);
         setDescripcion(descripcion);
         setCantidad(cantidad);
         setEstado("Pendiente");
         setComprador(comprador);
     }
 
-    public String getCodigo() {
-        return codigo;
+    private String validarCodigo(String codigo) {
+        if (codigo == null || !codigo.trim().matches("MAD-\\d{4}")) {
+            throw new IllegalArgumentException(
+                    "El código debe tener el formato MAD-0001");
+        }
+
+        return codigo.trim();
     }
 
-    public void setCodigo(String codigo) {
-        if (codigo==null || !codigo.matches("MAD-\\d{4}")){
-            throw new IllegalArgumentException("El codigo no es valido");
-        }
-        this.codigo = codigo;
+    public String getCodigo() {
+        return codigo;
     }
 
     public String getDescripcion() {
@@ -31,9 +36,11 @@ public abstract class OrdenFabricacion {
     }
 
     public void setDescripcion(String descripcion) {
-        if (descripcion==null || descripcion.trim().isEmpty()){
-            throw new IllegalArgumentException("La descripcion no puede quedar vacia");
+        if (descripcion == null || descripcion.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "La descripción no puede quedar vacía");
         }
+
         this.descripcion = descripcion.trim();
     }
 
@@ -42,9 +49,11 @@ public abstract class OrdenFabricacion {
     }
 
     public void setCantidad(int cantidad) {
-        if (cantidad < 1 || cantidad > 100){
-            throw new IllegalArgumentException("la cantidad debe estar entre 1 y 100");
+        if (cantidad < 1 || cantidad > 100) {
+            throw new IllegalArgumentException(
+                    "La cantidad debe estar entre 1 y 100");
         }
+
         this.cantidad = cantidad;
     }
 
@@ -53,9 +62,14 @@ public abstract class OrdenFabricacion {
     }
 
     public void setEstado(String estado) {
-        if (estado == null || !(estado.equals("Pendiente") || estado.equals("En Proceso") || estado.equals("Finalizada"))) {
-            throw new IllegalArgumentException("Estado de solicitud no valido");
+        if (estado == null ||
+                !(estado.equals("Pendiente")
+                        || estado.equals("En Proceso")
+                        || estado.equals("Finalizada"))) {
+            throw new IllegalArgumentException(
+                    "Estado de solicitud no válido");
         }
+
         this.estado = estado;
     }
 
@@ -64,11 +78,24 @@ public abstract class OrdenFabricacion {
     }
 
     public void setComprador(Comprador comprador) {
-        if (comprador==null){
-            throw new IllegalArgumentException("La solicitud debe estar asociada a un comprador");
+        if (comprador == null) {
+            throw new IllegalArgumentException(
+                    "La solicitud debe estar asociada a un comprador");
         }
+
         this.comprador = comprador;
     }
 
     public abstract int calcularValor();
+
+    public int calcularValorFinal(boolean aplicaDescuento) {
+        int valorOriginal = calcularValor();
+
+        if (aplicaDescuento) {
+            return (int) Math.round(valorOriginal * 0.90);
+        }
+
+        return valorOriginal;
+    }
+
 }

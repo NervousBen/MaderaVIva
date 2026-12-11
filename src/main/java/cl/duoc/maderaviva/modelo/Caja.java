@@ -1,27 +1,40 @@
+
 package cl.duoc.maderaviva.modelo;
 
-public class Caja extends OrdenFabricacion implements Resumible{
+import java.util.Locale;
+
+public class Caja extends OrdenFabricacion implements Resumible {
+
     private String tamano;
     private String acabado;
 
-
-    public Caja(String codigo, String descripcion, int cantidad, Comprador comprador, String tamano, String acabado) {
+    public Caja(String codigo, String descripcion, int cantidad,
+                Comprador comprador, String tamano, String acabado) {
         super(codigo, descripcion, cantidad, comprador);
 
         setTamano(tamano);
         setAcabado(acabado);
     }
 
-
     public String getTamano() {
         return tamano;
     }
 
     public void setTamano(String tamano) {
-        if (tamano == null || !(tamano.equalsIgnoreCase("pequeña") || tamano.equalsIgnoreCase("grande"))) {
-            throw new IllegalArgumentException("El tamaño debe ser grande o pequeño");
+        if (tamano == null) {
+            throw new IllegalArgumentException(
+                    "El tamano debe ser pequena o grande");
         }
-        this.tamano = tamano.toLowerCase();
+
+        String tamanoNormalizado = tamano.trim().toLowerCase(Locale.ROOT);
+
+        if (!tamanoNormalizado.equals("pequena")
+                && !tamanoNormalizado.equals("grande")) {
+            throw new IllegalArgumentException(
+                    "El tamano debe ser pequena o grande");
+        }
+
+        this.tamano = tamanoNormalizado;
     }
 
     public String getAcabado() {
@@ -29,33 +42,34 @@ public class Caja extends OrdenFabricacion implements Resumible{
     }
 
     public void setAcabado(String acabado) {
-        if (acabado == null || !(acabado.equalsIgnoreCase("natural") || acabado.equalsIgnoreCase("barnizado"))) {
-            throw new IllegalArgumentException("El acabado debe ser natural o barnizado");
+        if (acabado == null) {
+            throw new IllegalArgumentException(
+                    "El acabado debe ser natural o barnizado");
         }
-        this.acabado = acabado.toLowerCase();
+
+        String acabadoNormalizado = acabado.trim().toLowerCase(Locale.ROOT);
+
+        if (!acabadoNormalizado.equals("natural")
+                && !acabadoNormalizado.equals("barnizado")) {
+            throw new IllegalArgumentException(
+                    "El acabado debe ser natural o barnizado");
+        }
+
+        this.acabado = acabadoNormalizado;
     }
 
     @Override
     public int calcularValor() {
-        int tarifa;
-        int recargo;
+        int tarifa = tamano.equals("pequena") ? 2000 : 3500;
+        int recargo = acabado.equals("barnizado") ? 500 : 0;
 
-        if (tamano.equalsIgnoreCase("pequeña")){
-            tarifa = 2000;
-        } else {
-            tarifa = 3500;
-        }
-
-        if (acabado.equalsIgnoreCase("natural")){
-            recargo = 0;
-        } else {
-            recargo = 500;
-        }
-        return getCantidad()*(tarifa + recargo);
+        return getCantidad() * (tarifa + recargo);
     }
 
     @Override
     public String obtenerResumen() {
-        return "Caja" + tamano + ", acabado: " + acabado + ", cantidad: " + getCantidad();
+        return "Caja " + tamano
+                + ", acabado: " + acabado
+                + ", cantidad: " + getCantidad();
     }
 }

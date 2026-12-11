@@ -1,3 +1,4 @@
+
 package cl.duoc.maderaviva.modelo;
 
 public class Comprador {
@@ -5,11 +6,10 @@ public class Comprador {
     private String nombre;
     private String correo;
 
-
     public Comprador(String codigo, String nombre, String correo) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.correo = correo;
+        setCodigo(codigo);
+        setNombre(nombre);
+        setCorreo(correo);
     }
 
     public String getCodigo() {
@@ -17,7 +17,12 @@ public class Comprador {
     }
 
     public void setCodigo(String codigo) {
-        this.codigo = codigo;
+        if (codigo == null || !codigo.trim().matches("ENT-\\d{4}")) {
+            throw new IllegalArgumentException(
+                    "El código debe tener el formato ENT-0001");
+        }
+
+        this.codigo = codigo.trim();
     }
 
     public String getNombre() {
@@ -25,10 +30,10 @@ public class Comprador {
     }
 
     public void setNombre(String nombre) {
-        if (nombre==null || nombre.trim().isEmpty()){
+        if (nombre == null || nombre.trim().isEmpty()) {
             throw new IllegalArgumentException("El nombre es obligatorio");
         }
-        this.nombre=nombre.trim();
+        this.nombre = nombre.trim();
     }
 
     public String getCorreo() {
@@ -36,8 +41,9 @@ public class Comprador {
     }
 
     public void setCorreo(String correo) {
-        if (correo==null || !correo.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")){
-            throw new IllegalArgumentException("El correo no tiene formato valido");
+        if (correo == null ||
+                !correo.trim().matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+            throw new IllegalArgumentException("El correo no tiene formato válido");
         }
         this.correo = correo.trim();
     }
